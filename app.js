@@ -66,7 +66,7 @@ const limiter = rateLimit({
 app.use(limiter);
 
 const sessionOptions={
-    secret:"mysupersecretstring",
+    secret:process.env.SECRET || "mysupersecretstring",
     resave:false,
     saveUninitialized:true,
     cookie:{

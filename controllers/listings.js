@@ -1,5 +1,5 @@
 const Listing=require("../models/listing");
-const mbxGeoCoding = require('@mapbox/mapbox-sdk/services/GeoCoding');
+const mbxGeoCoding = require('@mapbox/mapbox-sdk/services/geoCoding');
 const mapToken=process.env.MAP_TOKEN;
 const geocodingClient = mbxGeoCoding({ accessToken: mapToken });
 module.exports.index=(async (req,res) => {
