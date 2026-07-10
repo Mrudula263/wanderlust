@@ -1,0 +1,21 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="container mt-5">
+  <h3 class="mb-4">Bookings for "<%= listing.title %>"</h3>
+
+  <% if(bookings.length === 0) { %>
+    <p>No bookings yet for this listing.</p>
+  <% } %>
+
+  <% for(booking of bookings) { %>
+    <div class="card mb-3 p-3">
+      <h5><%= booking.guest.username %></h5>
+      <p class="mb-1">
+        <b>Check-in:</b> <%= booking.checkIn.toDateString() %> &nbsp;|&nbsp;
+        <b>Check-out:</b> <%= booking.checkOut.toDateString() %>
+      </p>
+      <p class="mb-1">&#8377; <%= booking.totalPrice.toLocaleString("en-IN") %></p>
+      <span class="badge bg-success"><%= booking.status %></span>
+    </div>
+  <% } %>
+</div>

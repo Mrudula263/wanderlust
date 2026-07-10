@@ -1,0 +1,30 @@
+<% layout("/layout/boilerplate") %>
+
+<div class="container mt-5">
+  <h3 class="mb-4">My Wishlist</h3>
+
+  <% if(savedListings.length === 0) { %>
+    <p>You haven't saved any listings yet.</p>
+  <% } %>
+
+  <div class="row">
+    <% for(listing of savedListings) { %>
+      <div class="card col-3 mx-2 mb-4 listing-card">
+        <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+          <img 
+            src="<%= (listing.images && listing.images[0]) ? listing.images[0].url : '' %>"
+            class="card-img-top"
+            style="height: 15rem;"
+            alt="listing_image"
+          />
+          <div class="card-body">
+            <p class="card-text">
+              <b><%= listing.title %></b><br>
+              &#8377; <%= listing.price.toLocaleString("en-IN") %> /night
+            </p>
+          </div>
+        </a>
+      </div>
+    <% } %>
+  </div>
+</div>

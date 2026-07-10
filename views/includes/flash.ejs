@@ -1,0 +1,25 @@
+<% if(success && success.length) { %>
+<div class="alert alert-success alert-dismissible fade show col-6 offset-3" 
+role="alert" id="successAlert">
+<%= success %>
+<button 
+type="button"
+class="btn-close"
+aria-label="Close"
+onclick="document.getElementById('successAlert').remove()"
+></button>
+</div>
+<% } %>  
+
+<% if(error && error.length) { %>
+<div class="alert alert-danger alert-dismissible fade show col-6 offset-3" 
+role="alert" id="errorAlert">
+<%= error %>
+<button 
+type="button"
+class="btn-close"
+aria-label="Close"
+onclick="document.getElementById('errorAlert').remove()"
+></button>
+</div>
+<% } %>
